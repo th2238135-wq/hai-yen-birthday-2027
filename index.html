@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Hải Yến 💗</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:#914568;
+ text-align:center;
+ background:linear-gradient(135deg,#ffe1ed,#fff5f8,#fbd8e8);
+ overflow-x:hidden;
+}
+header{padding:65px 15px 35px}
+h1{font-size:clamp(38px,8vw,65px);margin:12px}
+h2{color:#cf6596}
+p{line-height:1.8}
+.card{
+ background:#ffffffdc;
+ max-width:850px;
+ margin:25px auto;
+ padding:28px 18px;
+ border-radius:25px;
+ box-shadow:0 8px 30px #c66e9530;
+}
+button{
+ border:0;
+ border-radius:30px;
+ padding:13px 23px;
+ background:#e986b0;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+ margin:7px;
+ transition:.3s;
+}
+button:hover{background:#d56898;transform:scale(1.04)}
+.countdown{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+ margin-top:25px;
+}
+.time{
+ background:#ffe4ef;
+ padding:15px 5px;
+ border-radius:15px;
+}
+.time b{display:block;font-size:clamp(22px,5vw,35px)}
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+ gap:18px;
+ margin-top:25px;
+}
+.polaroid{
+ background:white;
+ padding:10px 10px 17px;
+ border-radius:5px;
+ box-shadow:0 5px 15px #b66c8b30;
+ transform:rotate(var(--r));
+ transition:.3s;
+}
+.polaroid:hover{transform:rotate(0) scale(1.05)}
+.polaroid img{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+ border-radius:3px;
+}
+.polaroid span{display:block;margin-top:10px}
+.slide img{
+ width:100%;
+ max-width:500px;
+ height:320px;
+ object-fit:contain;
+ background:#fff0f6;
+ border-radius:18px;
+}
+#letter{
+ display:none;
+ background:#fff0f6;
+ border-radius:20px;
+ padding:25px;
+ margin-top:20px;
+ text-align:left;
+ animation:appear .8s ease;
+}
+#letter h2,#letter h3{text-align:center}
+#letter p{text-indent:25px;margin:15px 0}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.heart{
+ position:fixed;
+ bottom:-35px;
+ pointer-events:none;
+ animation:float 7s linear forwards;
+ z-index:10;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+footer{padding:30px}
+
+#birthdayShow{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ background:radial-gradient(circle,#51244f,#160b24 75%);
+ overflow:hidden;
+}
+#birthdayShow.show{display:flex}
+#birthdayShow h1{
+ color:white;
+ font-size:clamp(32px,8vw,65px);
+ text-shadow:0 0 20px #ff80bd,0 0 45px #ff4da6;
+ animation:flyUp 1.5s ease-out both;
+ z-index:2;
+}
+#birthdayShow h2{
+ color:#ffd5e8;
+ font-size:clamp(100px,25vw,180px);
+ line-height:1;
+ margin:0;
+ text-shadow:0 0 25px #ff4da6,0 0 60px #ff80bd;
+ animation:flyUp 2s ease-out both;
+ z-index:2;
+}
+#birthdayShow p{
+ color:white;
+ font-size:clamp(16px,4vw,23px);
+ z-index:2;
+ animation:flyUp 2.5s ease-out both;
+}
+#birthdayShow button{z-index:3}
+#fireworks{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+}
+@keyframes flyUp{
+ from{transform:translateY(100vh) scale(.5);opacity:0}
+ to{transform:translateY(0) scale(1);opacity:1}
+}
+@media(max-width:480px){
+ .card{margin:15px 10px}
+ .polaroid img{height:150px}
+ .slide img{height:230px}
+ #letter{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div style="font-size:45px">🎀 💗 🎂 🌷</div>
+<h1>Happy Birthday!</h1>
+<h2>Hải Yến</h2>
+<p>Một ngày thật đặc biệt dành cho một người thật đặc biệt 💕</p>
+</header>
+
+<section class="card">
+<h2>⏳ Đếm ngược đến sinh nhật</h2>
+<p>07 tháng 01 năm 2027</p>
+<div class="countdown">
+ <div class="time"><b id="days">0</b>Ngày</div>
+ <div class="time"><b id="hours">0</b>Giờ</div>
+ <div class="time"><b id="minutes">0</b>Phút</div>
+ <div class="time"><b id="seconds">0</b>Giây</div>
+</div>
+<p id="countText"></p>
+</section>
+
+<!-- ALBUM 5 ẢNH -->
+<section class="card">
+<h2>📸 Little Memories</h2>
+<p>5 khoảnh khắc đáng yêu dành cho Hải Yến 💗</p>
+<div class="gallery">
+
+ <div class="polaroid" style="--r:-3deg">
+  <img src="images/hai-yen-1.png" alt="Ảnh 1">
+  <span>Lovely memory 🌷</span>
+ </div>
+
+ <div class="polaroid" style="--r:2deg">
+  <img src="images/hai-yen-2.png" alt="Ảnh 2">
+  <span>Sweet moment 💗</span>
+ </div>
+
+ <div class="polaroid" style="--r:-2deg">
+  <img src="images/hai-yen-3.png" alt="Ảnh 3">
+  <span>Beautiful day 🦋</span>
+ </div>
+
+ <div class="polaroid" style="--r:3deg">
+  <img src="images/hai-yen-4.png" alt="Ảnh 4">
+  <span>So lovely 🎀</span>
+ </div>
+
+ <div class="polaroid" style="--r:-2deg">
+  <img src="images/hai-yen-5.png" alt="Ảnh 5">
+  <span>Forever memories ✨</span>
+ </div>
+
+</div>
+</section>
+
+<!-- SLIDESHOW -->
+<section class="card">
+<h2>🎞️ Our Little Photo Show</h2>
+<div class="slide">
+ <img id="slideImage" src="images/hai-yen-1.png" alt="Kỷ niệm">
+</div>
+<p id="slideCaption">Lovely memory 💗</p>
+<button onclick="changeSlide(-1)">❮ Trước</button>
+<button onclick="toggleSlide()" id="playButton">Ⅱ Tạm dừng</button>
+<button onclick="changeSlide(1)">Tiếp ❯</button>
+</section>
+
+<!-- THƯ SINH NHẬT -->
+<section class="card">
+<h2>💌 Một chiếc thư bí mật</h2>
+<p>Có một điều đặc biệt muốn gửi đến bạn...</p>
+<button onclick="openLetter()">Mở thư nhé 💗</button>
+
+<div id="letter">
+<h2>Gửi Hải Yến 🌸</h2>
+
+<p>
+Giữa hàng tỷ người trên thế giới này, có một ngày thật đặc biệt vì sự xuất hiện của Hải Yến—một cô gái mang theo cả bầu trời bình yên và nắng gió.
+</p>
+
+<p>
+Đúng như cái tên của em, anh luôn mong em giữ được sự tự do, bản lĩnh và sức sống mãnh liệt như cánh chim hải yến giữa đại dương bao la.
+</p>
+
+<p>
+Bước sang tuổi mới, mong mọi giông bão ngoài kia đều sẽ hóa dịu dàng trước đôi cánh của em, để mỗi chặng đường em đi qua đều ngập tràn ánh nắng, sự bình yên và những cơ hội rực rỡ.
+</p>
+
+<p>
+Chúc em luôn giữ một trái tim ấm áp, nụ cười rạng rỡ, sức khỏe dồi dào và gặt hái thật nhiều thành công trên con đường mà em đã chọn.
+</p>
+
+<p>
+Dù thời gian có trôi qua và cuộc sống có đổi thay, mong rằng mỗi khi ngoảnh lại, em vẫn luôn thấy mình được yêu thương, được trân trọng và mỉm cười thật bình yên.
+</p>
+
+<h2>Happy Birthday em! 🎂💗</h2>
+<h3>Người gửi: người đẹp zai và tinh ế nhất tg:)</h3>
+<p style="text-align:center">💗 🕊️ 🌷 🎀</p>
+</div>
+</section>
+
+<!-- BẤT NGỜ SINH NHẬT -->
+<section class="card">
+<h2>🎆 Birthday Surprise</h2>
+<p>Hải Yến đã sẵn sàng đón tuổi 15 chưa?</p>
+<button onclick="celebrate()">BÙM! 🎉</button>
+<p>Nhấn nút để mở màn pháo hoa sinh nhật nhé!</p>
+</section>
+
+<footer>Made with 💗 for Hải Yến</footer>
+
+<!-- MÀN HÌNH TUỔI 15 -->
+<div id="birthdayShow">
+ <canvas id="fireworks"></canvas>
+ <h1>HAPPY BIRTHDAY</h1>
+ <h2>15</h2>
+ <p>🎂 Chúc mừng sinh nhật Hải Yến! 🎀</p>
+ <p>Tuổi 15 thật rực rỡ nhé! 💗</p>
+ <button onclick="closeShow()">Đóng ✕</button>
+</div>
+
+<script>
+
+// ĐẾM NGƯỢC
+const birthday=new Date(2027,0,7,0,0,0).getTime();
+
+function updateCountdown(){
+ let now=Date.now();
+ let diff=birthday-now;
+
+ if(diff<=0){
+  diff=0;
+  document.getElementById("countText").innerText=
+  "🎂 Hôm nay là sinh nhật Hải Yến! Chúc mừng sinh nhật! 💗";
+ }else{
+  document.getElementById("countText").innerText=
+  "Cùng chờ đến ngày đặc biệt nhé! 🌷";
+ }
+
+ document.getElementById("days").innerText=Math.floor(diff/86400000);
+ document.getElementById("hours").innerText=Math.floor(diff%86400000/3600000);
+ document.getElementById("minutes").innerText=Math.floor(diff%3600000/60000);
+ document.getElementById("seconds").innerText=Math.floor(diff%60000/1000);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// MỞ THƯ
+function openLetter(){
+ document.getElementById("letter").style.display="block";
+}
+
+// SLIDESHOW
+const photos=[
+ "images/hai-yen-1.png",
+ "images/hai-yen-2.png",
+ "images/hai-yen-3.png",
+ "images/hai-yen-4.png",
+ "images/hai-yen-5.png"
+];
+
+const captions=[
+ "Lovely memory 🌷",
+ "Sweet moment 💗",
+ "Beautiful day 🦋",
+ "So lovely 🎀",
+ "Forever memories ✨"
+];
+
+let current=0;
+let playing=true;
+let timer=setInterval(nextSlide,3000);
+
+function showSlide(){
+ document.getElementById("slideImage").src=photos[current];
+ document.getElementById("slideCaption").innerText=captions[current];
+}
+function nextSlide(){
+ current=(current+1)%photos.length;
+ showSlide();
+}
+function changeSlide(step){
+ current=(current+step+photos.length)%photos.length;
+ showSlide();
+}
+function toggleSlide(){
+ playing=!playing;
+ document.getElementById("playButton").innerText=
+ playing?"Ⅱ Tạm dừng":"▶ Tiếp tục";
+ if(playing){
+  timer=setInterval(nextSlide,3000);
+ }else{
+  clearInterval(timer);
+ }
+}
+
+// TIM BAY
+function heart(){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerText=["💗","💕","🌸","✨","🎀"][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(15+Math.random()*25)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+}
+setInterval(heart,650);
+
+// PHÁO HOA
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+let particles=[];
+let fireActive=false;
+let animationId=null;
+
+function resizeFireworks(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+}
+window.addEventListener("resize",resizeFireworks);
+resizeFireworks();
+
+function burst(x,y){
+ for(let i=0;i<85;i++){
+  let angle=Math.random()*Math.PI*2;
+  let speed=2+Math.random()*5;
+  particles.push({
+   x:x,y:y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:100,
+   color:`hsl(${Math.random()*360},100%,65%)`
+  });
+ }
+}
+
+function drawFireworks(){
+ if(!fireActive)return;
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ for(let i=particles.length-1;i>=0;i--){
+  let p=particles[i];
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=0.025;
+  p.life--;
+  ctx.globalAlpha=Math.max(0,p.life/100);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,3,0,Math.PI*2);
+  ctx.fill();
+  if(p.life<=0)particles.splice(i,1);
+ }
+ ctx.globalAlpha=1;
+ animationId=requestAnimationFrame(drawFireworks);
+}
+
+function celebrate(){
+ document.getElementById("birthdayShow").classList.add("show");
+ fireActive=true;
+ particles=[];
+ resizeFireworks();
+
+ if(animationId)cancelAnimationFrame(animationId);
+ drawFireworks();
+
+ let count=0;
+ let interval=setInterval(()=>{
+  if(!fireActive){
+   clearInterval(interval);
+   return;
+  }
+  burst(Math.random()*canvas.width,Math.random()*canvas.height*.55);
+  count++;
+  if(count>=15)clearInterval(interval);
+ },450);
+}
+
+function closeShow(){
+ fireActive=false;
+ particles=[];
+ if(animationId)cancelAnimationFrame(animationId);
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ document.getElementById("birthdayShow").classList.remove("show");
+}
+
+</script>
+</body>
+</html>
