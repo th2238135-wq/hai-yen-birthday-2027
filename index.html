@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -6,452 +5,1178 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Birthday Hải Yến 💗</title>
 
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- color:#914568;
- text-align:center;
- background:linear-gradient(135deg,#ffe1ed,#fff5f8,#fbd8e8);
- overflow-x:hidden;
-}
-header{padding:65px 15px 35px}
-h1{font-size:clamp(38px,8vw,65px);margin:12px}
-h2{color:#cf6596}
-p{line-height:1.8}
-.card{
- background:#ffffffdc;
- max-width:850px;
- margin:25px auto;
- padding:28px 18px;
- border-radius:25px;
- box-shadow:0 8px 30px #c66e9530;
-}
-button{
- border:0;
- border-radius:30px;
- padding:13px 23px;
- background:#e986b0;
- color:white;
- font-size:16px;
- cursor:pointer;
- margin:7px;
- transition:.3s;
-}
-button:hover{background:#d56898;transform:scale(1.04)}
-.countdown{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:10px;
- margin-top:25px;
-}
-.time{
- background:#ffe4ef;
- padding:15px 5px;
- border-radius:15px;
-}
-.time b{display:block;font-size:clamp(22px,5vw,35px)}
-.gallery{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
- gap:18px;
- margin-top:25px;
-}
-.polaroid{
- background:white;
- padding:10px 10px 17px;
- border-radius:5px;
- box-shadow:0 5px 15px #b66c8b30;
- transform:rotate(var(--r));
- transition:.3s;
-}
-.polaroid:hover{transform:rotate(0) scale(1.05)}
-.polaroid img{
- width:100%;
- height:190px;
- object-fit:cover;
- border-radius:3px;
-}
-.polaroid span{display:block;margin-top:10px}
-.slide img{
- width:100%;
- max-width:500px;
- height:320px;
- object-fit:contain;
- background:#fff0f6;
- border-radius:18px;
-}
-#letter{
- display:none;
- background:#fff0f6;
- border-radius:20px;
- padding:25px;
- margin-top:20px;
- text-align:left;
- animation:appear .8s ease;
-}
-#letter h2,#letter h3{text-align:center}
-#letter p{text-indent:25px;margin:15px 0}
-@keyframes appear{
- from{opacity:0;transform:translateY(20px)}
- to{opacity:1;transform:translateY(0)}
-}
-.heart{
- position:fixed;
- bottom:-35px;
- pointer-events:none;
- animation:float 7s linear forwards;
- z-index:10;
-}
-@keyframes float{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
-}
-footer{padding:30px}
+<meta property="og:title" content="Một món quà dành cho Hải Yến 💗">
+<meta property="og:description" content="Nhập mật khẩu để mở món quà sinh nhật nhé!">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/hai-yen-1.png">
+<meta name="theme-color" content="#ffc5dc">
 
-#birthdayShow{
- position:fixed;
- inset:0;
- z-index:100;
- display:none;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- background:radial-gradient(circle,#51244f,#160b24 75%);
- overflow:hidden;
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --pink: #e77caf;
+    --dark-pink: #d45c98;
+    --deep-pink: #d94383;
+    --text: #80536a;
 }
-#birthdayShow.show{display:flex}
-#birthdayShow h1{
- color:white;
- font-size:clamp(32px,8vw,65px);
- text-shadow:0 0 20px #ff80bd,0 0 45px #ff4da6;
- animation:flyUp 1.5s ease-out both;
- z-index:2;
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg,#fff0f6,#ffe2ed,#fff7fa);
+    background-attachment: fixed;
+    color: var(--text);
+    overflow-x: hidden;
 }
-#birthdayShow h2{
- color:#ffd5e8;
- font-size:clamp(100px,25vw,180px);
- line-height:1;
- margin:0;
- text-shadow:0 0 25px #ff4da6,0 0 60px #ff80bd;
- animation:flyUp 2s ease-out both;
- z-index:2;
+
+button { font-family: inherit; cursor: pointer; border: none; }
+button:focus-visible, input:focus-visible, .envelope:focus-visible, .gallery img:focus-visible {
+    outline: 3px solid #8b3fd1;
+    outline-offset: 3px;
 }
-#birthdayShow p{
- color:white;
- font-size:clamp(16px,4vw,23px);
- z-index:2;
- animation:flyUp 2.5s ease-out both;
+
+.hidden { display: none !important; }
+
+.pink-btn {
+    padding: 13px 25px;
+    background: linear-gradient(135deg,#ed91bd,#d65d9a);
+    color: white;
+    border-radius: 30px;
+    font-weight: 900;
+    font-size: 15px;
+    box-shadow: 0 5px 15px #e94c9140;
+    transition: transform .25s, opacity .25s;
+    margin: 4px;
 }
-#birthdayShow button{z-index:3}
-#fireworks{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- pointer-events:none;
+.pink-btn:hover { transform: scale(1.05); }
+.pink-btn.ghost {
+    background: #fff;
+    color: var(--dark-pink);
+    border: 2px solid #ffc0d8;
+    box-shadow: none;
 }
-@keyframes flyUp{
- from{transform:translateY(100vh) scale(.5);opacity:0}
- to{transform:translateY(0) scale(1);opacity:1}
+.pink-btn:disabled { opacity: .5; cursor: default; transform: none; }
+
+/* ---------- PASSWORD ---------- */
+#lockScreen {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; justify-content: center; align-items: center;
+    background: linear-gradient(135deg,#ffc5dc,#fff0f6,#ffd6e8);
+    padding: 20px;
 }
-@media(max-width:480px){
- .card{margin:15px 10px}
- .polaroid img{height:150px}
- .slide img{height:230px}
- #letter{padding:18px}
+.lock-box {
+    width: min(400px,100%);
+    padding: 35px 25px;
+    border-radius: 28px;
+    background: #ffffffd9;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 15px 50px #d85b9550;
+    text-align: center;
+}
+.lock-box h1 {
+    color: var(--dark-pink);
+    font-family: 'Dancing Script', cursive;
+    font-size: 36px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+.lock-box input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #ffc0d8;
+    border-radius: 15px;
+    margin: 18px 0 8px;
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 3px;
+    outline: none;
+}
+.hint { font-size: 14px; opacity: .85; margin-bottom: 14px; }
+#error { color: #d72b65; margin-top: 10px; min-height: 22px; }
+.shake { animation: shake .4s; }
+@keyframes shake {
+    20%,60% { transform: translateX(-8px); }
+    40%,80% { transform: translateX(8px); }
+}
+
+/* ---------- ENVELOPE ---------- */
+#intro {
+    position: fixed; inset: 0; z-index: 900;
+    background: linear-gradient(135deg,#ffe0ec,#fff4f8);
+    display: flex; justify-content: center; align-items: center;
+    padding: 20px;
+}
+.envelope-box { text-align: center; }
+.envelope-box h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 43px;
+    color: var(--deep-pink);
+}
+.envelope {
+    width: 260px; height: 170px;
+    background: #ff8fbb;
+    position: relative;
+    margin: 35px auto;
+    border-radius: 8px;
+    box-shadow: 0 15px 30px #d95d9650;
+    cursor: pointer;
+}
+.envelope:before {
+    content: "";
+    position: absolute; top: 0; left: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 100px solid #ffb2cf;
+    transform-origin: top;
+    transition: .8s;
+    z-index: 3;
+}
+.envelope:after {
+    content: "💌";
+    position: absolute; top: 48px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 55px;
+    z-index: 2;
+}
+.envelope.open:before { transform: rotateX(180deg); }
+
+/* ---------- MAIN ---------- */
+#mainContent { display: none; padding: 25px 15px 50px; }
+.container { width: min(900px,100%); margin: auto; }
+
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--deep-pink);
+    font-size: clamp(42px,9vw,75px);
+    text-align: center;
+    margin: 20px 0;
+    line-height: 1.15;
+}
+.subtitle { text-align: center; font-size: 17px; }
+
+.section {
+    background: #ffffffb8;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid white;
+    border-radius: 25px;
+    padding: 28px 20px;
+    margin: 25px 0;
+    box-shadow: 0 8px 30px #d95d9518;
+    text-align: center;
+}
+.section h2 {
+    color: var(--dark-pink);
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+/* scroll reveal */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- MUSIC ---------- */
+.music-btn {
+    position: fixed; right: 18px; bottom: 18px; z-index: 500;
+    background: #df78ad; color: white;
+    border-radius: 50%;
+    width: 52px; height: 52px;
+    font-size: 22px;
+    box-shadow: 0 5px 20px #d9438370;
+}
+
+.toast {
+    position: fixed; left: 50%; bottom: 85px;
+    transform: translateX(-50%) translateY(20px);
+    background: #5a2d46; color: #fff;
+    padding: 11px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    z-index: 1500;
+    opacity: 0; pointer-events: none;
+    transition: .3s;
+    max-width: 90vw; text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- COUNTDOWN ---------- */
+.countdown { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.time-box { min-width: 75px; padding: 15px 10px; background: #ffe0ec; border-radius: 16px; }
+.time-box strong { display: block; font-size: 30px; color: var(--deep-pink); }
+.time-box span { font-size: 13px; }
+
+/* ---------- GALLERY / TIMELINE ---------- */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 18px; }
+.gallery figure { text-align: center; }
+.gallery img {
+    width: 100%; height: 190px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 5px solid white;
+    box-shadow: 0 5px 15px #b84b7b30;
+    cursor: pointer;
+    transition: .3s;
+    background: #ffe0ec;
+}
+.gallery img:hover { transform: translateY(-7px) rotate(1deg); }
+.gallery figcaption { margin-top: 8px; font-size: 14px; line-height: 1.4; }
+.gallery figcaption b { display: block; color: var(--deep-pink); font-size: 13px; }
+
+.photo-viewer {
+    position: fixed; inset: 0;
+    background: #000d;
+    z-index: 1100;
+    display: none;
+    flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 20px;
+    gap: 14px;
+}
+.photo-viewer img { max-width: 90%; max-height: 72vh; border: 5px solid white; border-radius: 15px; }
+#viewerCaption { color: #fff; text-align: center; font-size: 16px; max-width: 90%; }
+.viewer-btn { position: absolute; color: white; font-size: 35px; background: transparent; padding: 15px; }
+#prevPhoto { left: 5px; top: 50%; }
+#nextPhoto { right: 5px; top: 50%; }
+#closePhoto { top: 10px; right: 15px; }
+
+/* ---------- LETTER ---------- */
+.letter {
+    background: #fff8fb;
+    border: 2px dashed #ff9bc1;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: left;
+    line-height: 1.9;
+    font-size: 17px;
+    white-space: pre-wrap;
+    min-height: 150px;
+    cursor: pointer;
+}
+.letter-tip { font-size: 13px; opacity: .7; margin-top: 8px; }
+.sender {
+    text-align: right;
+    font-family: 'Dancing Script', cursive;
+    font-size: 27px;
+    color: var(--deep-pink);
+    margin-top: 20px;
+}
+
+/* ---------- CAKE ---------- */
+.cake-wrap { width: min(260px,80vw); margin: 20px auto 10px; }
+.candles { display: flex; justify-content: center; gap: 6px; height: 46px; align-items: flex-end; }
+.candle {
+    width: 8px; height: 26px;
+    background: repeating-linear-gradient(180deg,#fff 0 5px,#ff9bc1 5px 9px);
+    border-radius: 3px 3px 0 0;
+    position: relative;
+}
+.flame {
+    position: absolute; top: -15px; left: 50%;
+    width: 9px; height: 14px;
+    margin-left: -4.5px;
+    background: radial-gradient(#fff6c0 20%,#ffb347 70%);
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    transform-origin: 50% 100%;
+    animation: flicker .5s infinite alternate ease-in-out;
+    transition: opacity .5s, transform .5s;
+}
+.candle:nth-child(odd) .flame { animation-delay: .2s; }
+.candle.out .flame { opacity: 0; transform: scale(.2) translateY(-6px); animation: none; }
+.candle.out:after {
+    content: ""; position: absolute; top: -26px; left: 50%;
+    width: 4px; height: 18px; margin-left: -2px;
+    background: #bbb; border-radius: 4px; filter: blur(2px);
+    opacity: 0; animation: smoke 1.6s ease-out;
+}
+@keyframes flicker { from { transform: scale(1,1) rotate(-3deg); } to { transform: scale(.88,1.12) rotate(3deg); } }
+@keyframes smoke { 0% { opacity: .7; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-22px); } }
+.cake-top { height: 38px; background: #fff; border-radius: 12px 12px 0 0; position: relative; box-shadow: inset 0 -10px 0 #ffd0e3; }
+.cake-mid { height: 44px; background: #f9a8c9; position: relative; }
+.cake-bot { height: 44px; background: #e77caf; border-radius: 0 0 14px 14px; }
+.cake-plate { height: 10px; width: 112%; margin: 0 -6%; background: #fff; border-radius: 10px; box-shadow: 0 6px 14px #d95d9540; }
+.cake-top:before, .cake-mid:before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px;
+    background: radial-gradient(circle at 10px 0, #fff 10px, transparent 11px) 0 0/20px 12px repeat-x;
+}
+.cake-mid:before { background: radial-gradient(circle at 10px 0, #ffd0e3 10px, transparent 11px) 0 0/20px 12px repeat-x; }
+#candleMessage { min-height: 48px; margin-top: 14px; }
+
+/* ---------- VOUCHER ---------- */
+.voucher {
+    padding: 20px;
+    background: linear-gradient(135deg,#ffe0ec,#fff7fa);
+    border: 2px dashed #ff6fae;
+    border-radius: 18px;
+    margin: 15px 0;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--deep-pink);
+}
+.voucher.pop { animation: pop .5s; }
+@keyframes pop { 0% { transform: scale(.7); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+/* ---------- FLOATING HEARTS ---------- */
+.heart {
+    position: fixed; bottom: -30px;
+    pointer-events: none;
+    z-index: 20;
+    animation: heartFly linear forwards;
+    opacity: .7;
+}
+@keyframes heartFly { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+
+/* ---------- FINAL SURPRISE ---------- */
+#finalBoom {
+    min-height: 430px;
+    margin: 45px 0 20px;
+    padding: 55px 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    background: #fffdfd;
+    border-radius: 30px;
+    border: 2px solid #ffe2ee;
+    box-shadow: 0 10px 35px #e78ab52b;
+}
+#finalBoom h2 {
+    font-size: clamp(28px,5vw,40px);
+    font-weight: 900;
+    color: #d66b9d;
+    margin-bottom: 32px;
+}
+.surprise-question { font-size: clamp(16px,3vw,23px); color: #87566d; margin-bottom: 38px; }
+.boom-button {
+    padding: 18px 40px; min-width: 165px;
+    border-radius: 50px;
+    background: linear-gradient(135deg,#e987b7,#d65b9a);
+    color: white; font-size: 21px; font-weight: 900;
+    box-shadow: 0 7px 20px #df75a955;
+    transition: .3s;
+    animation: buttonPulse 2s infinite;
+}
+.boom-button:hover { transform: scale(1.1); }
+.surprise-hint { font-size: clamp(15px,3vw,22px); color: #87566d; margin-top: 42px; }
+.surprise-music {
+    position: absolute; right: 25px; bottom: 20px;
+    padding: 16px 28px;
+    border-radius: 40px;
+    background: linear-gradient(135deg,#e987b7,#d65b9a);
+    color: white; font-size: 18px; font-weight: bold;
+}
+.decor { position: absolute; font-size: 38px; pointer-events: none; animation: decorFloat 3s infinite ease-in-out; }
+.decor1 { left: 11%; top: 18%; }
+.decor2 { right: 30%; top: 27%; animation-delay: .5s; }
+.decor3 { left: 5%; bottom: 15%; animation-delay: 1s; }
+.decor4 { right: 8%; top: 8%; animation-delay: .8s; }
+.decor5 { right: 12%; bottom: 12%; animation-delay: 1.3s; }
+@keyframes decorFloat { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-13px) rotate(10deg); } }
+@keyframes buttonPulse { 0%,100% { box-shadow: 0 7px 20px #df75a955; } 50% { box-shadow: 0 7px 30px #df75a9aa; } }
+
+@media(max-width:500px) {
+    #finalBoom { min-height: 420px; padding: 40px 15px 90px; }
+    .surprise-music { right: 15px; bottom: 15px; font-size: 15px; padding: 12px 18px; }
+    .gallery { grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .gallery img { height: 150px; }
+    .section { padding: 23px 15px; }
+    .lock-box h1 { font-size: 30px; }
+}
+
+/* ---------- FULL SCREEN BIRTHDAY SHOW ---------- */
+#celebration {
+    position: fixed; inset: 0; z-index: 1200;
+    background: radial-gradient(circle,#40204f,#160b2b 80%);
+    color: white;
+    overflow: hidden;
+}
+#fireworksCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+#flash { position: absolute; inset: 0; background: white; opacity: 0; z-index: 2; pointer-events: none; }
+#shockwave {
+    position: absolute; width: 20px; height: 20px;
+    border: 5px solid white; border-radius: 50%;
+    left: 50%; top: 50%;
+    transform: translate(-50%,-50%) scale(0);
+    opacity: 0; z-index: 2; pointer-events: none;
+}
+.celebration-content {
+    position: absolute; inset: 0; z-index: 3;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 20px;
+    pointer-events: none;
+}
+#boomText { font-size: clamp(40px,10vw,95px); font-weight: 900; text-shadow: 0 0 25px #ff5da2; opacity: 0; position: absolute; }
+#age15 { font-size: clamp(100px,30vw,230px); line-height: 1; font-weight: 900; color: #ffb6df; text-shadow: 0 0 40px #ff3e9e; opacity: 0; }
+#birthdayTitle { font-family: 'Dancing Script',cursive; font-size: clamp(35px,8vw,70px); color: #ffe0ef; opacity: 0; margin-top: 20px; }
+#birthdayMessage { font-size: clamp(15px,4vw,23px); opacity: 0; margin-top: 15px; }
+#birthdayEnd { font-family: 'Dancing Script',cursive; font-size: clamp(24px,6vw,40px); color: #ffc2e0; opacity: 0; margin-top: 26px; }
+#closeCelebration {
+    position: absolute; top: 18px; right: 18px; z-index: 10;
+    background: #ffffff33; color: white;
+    padding: 12px 18px; border-radius: 25px;
+    pointer-events: auto;
+}
+
+.boom-active { animation: boomEffect 1.2s forwards; }
+.flash-active { animation: flashEffect .7s forwards; }
+.wave-active { animation: waveEffect 1.1s forwards; }
+.age-active { animation: fly15 1.5s forwards; }
+.title-active { animation: titleIn 1.5s forwards; }
+
+@keyframes boomEffect {
+    0% { opacity: 0; transform: scale(.1) rotate(-15deg); }
+    45% { opacity: 1; transform: scale(1.5) rotate(5deg); }
+    70% { transform: scale(.9); }
+    100% { opacity: 0; transform: scale(1.1); }
+}
+@keyframes flashEffect { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes waveEffect { 0% { opacity: 1; transform: translate(-50%,-50%) scale(0); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(45); } }
+@keyframes fly15 {
+    0% { opacity: 0; transform: translateY(150px) scale(.2); }
+    70% { opacity: 1; transform: translateY(-20px) scale(1.1); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes titleIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .decor, .boom-button, .flame, .heart { animation: none !important; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<div style="font-size:45px">🎀 💗 🎂 🌷</div>
-<h1>Happy Birthday!</h1>
-<h2>Hải Yến</h2>
-<p>Một ngày thật đặc biệt dành cho một người thật đặc biệt 💕</p>
-</header>
-
-<section class="card">
-<h2>⏳ Đếm ngược đến sinh nhật</h2>
-<p>07 tháng 01 năm 2027</p>
-<div class="countdown">
- <div class="time"><b id="days">0</b>Ngày</div>
- <div class="time"><b id="hours">0</b>Giờ</div>
- <div class="time"><b id="minutes">0</b>Phút</div>
- <div class="time"><b id="seconds">0</b>Giây</div>
+<!-- PASSWORD -->
+<div id="lockScreen">
+    <div class="lock-box" id="lockBox">
+        <h1>💗 Một món quà dành cho Hải Yến</h1>
+        <p>Nhập mật khẩu để mở món quà nhé!</p>
+        <input type="password" id="password" placeholder="••••••" inputmode="numeric" autocomplete="off" aria-label="Mật khẩu">
+        <p class="hint">Gợi ý: ngày sinh của em (ngày-tháng-năm, 6 số)</p>
+        <button class="pink-btn" onclick="unlock()">Mở khóa 💌</button>
+        <p id="error" role="alert"></p>
+    </div>
 </div>
-<p id="countText"></p>
-</section>
 
-<!-- ALBUM 5 ẢNH -->
-<section class="card">
-<h2>📸 Little Memories</h2>
-<p>5 khoảnh khắc đáng yêu dành cho Hải Yến 💗</p>
-<div class="gallery">
+<!-- ENVELOPE -->
+<div id="intro" class="hidden">
+    <div class="envelope-box">
+        <h1>Gửi Hải Yến 💗</h1>
+        <p>Một bức thư nhỏ dành riêng cho em</p>
+        <div class="envelope" id="envelope" onclick="openEnvelope()" onkeydown="if(event.key==='Enter'||event.key===' '){openEnvelope()}" role="button" tabindex="0" aria-label="Mở phong bì"></div>
+        <p>Chạm vào phong bì để mở nhé!</p>
+    </div>
+</div>
 
- <div class="polaroid" style="--r:-3deg">
-  <img src="images/hai-yen-1.png" alt="Ảnh 1">
-  <span>Lovely memory 🌷</span>
- </div>
+<!-- MUSIC -->
+<audio id="music" loop preload="auto">
+    <source src="birthday.mp3" type="audio/mpeg">
+</audio>
 
- <div class="polaroid" style="--r:2deg">
-  <img src="images/hai-yen-2.png" alt="Ảnh 2">
-  <span>Sweet moment 💗</span>
- </div>
+<button class="music-btn hidden" id="floatingMusic" onclick="toggleMusic()" title="Bật/tắt nhạc" aria-label="Bật hoặc tắt nhạc">♫</button>
+<div class="toast" id="toast" role="status"></div>
 
- <div class="polaroid" style="--r:-2deg">
-  <img src="images/hai-yen-3.png" alt="Ảnh 3">
-  <span>Beautiful day 🦋</span>
- </div>
+<!-- MAIN CONTENT -->
+<main id="mainContent">
+<div class="container">
 
- <div class="polaroid" style="--r:3deg">
-  <img src="images/hai-yen-4.png" alt="Ảnh 4">
-  <span>So lovely 🎀</span>
- </div>
+    <h1 class="main-title">Happy Birthday Hải Yến 💗</h1>
+    <p class="subtitle">Một ngày thật đặc biệt dành cho một người thật đặc biệt ✨</p>
 
- <div class="polaroid" style="--r:-2deg">
-  <img src="images/hai-yen-5.png" alt="Ảnh 5">
-  <span>Forever memories ✨</span>
- </div>
+    <!-- COUNTDOWN -->
+    <section class="section reveal">
+        <h2>🎂 Đếm ngược đến sinh nhật</h2>
+        <p id="birthdayLabel">07 tháng 01 năm 2027</p>
+
+        <div class="countdown">
+            <div class="time-box"><strong id="days">00</strong><span>Ngày</span></div>
+            <div class="time-box"><strong id="hours">00</strong><span>Giờ</span></div>
+            <div class="time-box"><strong id="minutes">00</strong><span>Phút</span></div>
+            <div class="time-box"><strong id="seconds">00</strong><span>Giây</span></div>
+        </div>
+
+        <h2 id="countdownMessage" style="margin-top:20px"></h2>
+    </section>
+
+    <!-- ALBUM -->
+    <section class="section reveal">
+        <h2>📸 Album kỷ niệm</h2>
+        <div class="gallery" id="gallery"></div>
+        <br>
+        <button class="pink-btn" onclick="startSlideshow()">▶ Trình chiếu ảnh</button>
+        <button class="pink-btn ghost" onclick="stopSlideshow()">⏸ Dừng</button>
+    </section>
+
+    <!-- LETTER -->
+    <section class="section reveal">
+        <h2>💌 Một vài lời muốn gửi</h2>
+        <div class="letter" id="letterText" onclick="skipTyping()" title="Chạm để hiện toàn bộ thư"></div>
+        <p class="letter-tip" id="letterTip">Chạm vào thư để đọc nhanh</p>
+        <div class="sender">— người đẹp zai và tinh ế nhất tg:) —</div>
+    </section>
+
+    <!-- CAKE -->
+    <section class="section reveal">
+        <h2>🎂 Chiếc bánh sinh nhật dành cho em</h2>
+
+        <div class="cake-wrap" aria-hidden="true">
+            <div class="candles" id="candles"></div>
+            <div class="cake-top"></div>
+            <div class="cake-mid"></div>
+            <div class="cake-bot"></div>
+            <div class="cake-plate"></div>
+        </div>
+
+        <p id="candleMessage">Ước một điều thật đẹp, rồi thổi vào micro để tắt nến nhé!</p>
+        <button class="pink-btn" id="micBtn" onclick="startMicBlow()">🎤 Thổi nến bằng micro</button>
+        <button class="pink-btn ghost" id="tapBtn" onclick="blowCandles()">🌬️ Thổi bằng nút</button>
+        <button class="pink-btn ghost hidden" id="relightBtn" onclick="relightCandles()">🔥 Thắp lại nến</button>
+    </section>
+
+    <!-- VOUCHER -->
+    <section class="section reveal">
+        <h2>🎁 Hộp quà bí mật</h2>
+        <p>Thử vận may xem em nhận được món quà gì nhé!</p>
+
+        <div class="voucher" id="voucher">🎀 Chưa mở quà 🎀</div>
+        <button class="pink-btn" onclick="drawVoucher()">Mở quà 🎁</button>
+    </section>
+
+    <!-- FINAL SURPRISE -->
+    <section id="finalBoom" class="reveal">
+        <div class="decor decor1">🌸</div>
+        <div class="decor decor2">💗</div>
+        <div class="decor decor3">🌸</div>
+        <div class="decor decor4">✨</div>
+        <div class="decor decor5">💕</div>
+
+        <h2>🎇 Birthday Surprise</h2>
+
+        <p class="surprise-question" id="surpriseQuestion"></p>
+
+        <button class="boom-button" onclick="openBirthdayShow()">BÙM! 🎉</button>
+
+        <p class="surprise-hint">Nhấn nút để xem màn pháo hoa sinh nhật nhé!</p>
+
+        <button class="surprise-music" onclick="toggleMusic()">🎵 Bật nhạc</button>
+    </section>
+
+    <p style="text-align:center;margin:30px 0 10px;color:var(--deep-pink)">
+        Made with 💗 dành riêng cho Hải Yến
+    </p>
 
 </div>
-</section>
+</main>
 
-<!-- SLIDESHOW -->
-<section class="card">
-<h2>🎞️ Our Little Photo Show</h2>
-<div class="slide">
- <img id="slideImage" src="images/hai-yen-1.png" alt="Kỷ niệm">
+<!-- PHOTO VIEWER -->
+<div class="photo-viewer" id="photoViewer" role="dialog" aria-label="Xem ảnh">
+    <button class="viewer-btn" id="closePhoto" onclick="closePhoto()" aria-label="Đóng">×</button>
+    <button class="viewer-btn" id="prevPhoto" onclick="changePhoto(-1)" aria-label="Ảnh trước">❮</button>
+    <img id="viewerImage" src="" alt="Ảnh đang xem">
+    <p id="viewerCaption"></p>
+    <button class="viewer-btn" id="nextPhoto" onclick="changePhoto(1)" aria-label="Ảnh sau">❯</button>
 </div>
-<p id="slideCaption">Lovely memory 💗</p>
-<button onclick="changeSlide(-1)">❮ Trước</button>
-<button onclick="toggleSlide()" id="playButton">Ⅱ Tạm dừng</button>
-<button onclick="changeSlide(1)">Tiếp ❯</button>
-</section>
 
-<!-- THƯ SINH NHẬT -->
-<section class="card">
-<h2>💌 Một chiếc thư bí mật</h2>
-<p>Có một điều đặc biệt muốn gửi đến bạn...</p>
-<button onclick="openLetter()">Mở thư nhé 💗</button>
+<!-- BIRTHDAY CELEBRATION -->
+<div id="celebration" class="hidden">
+    <canvas id="fireworksCanvas"></canvas>
+    <div id="flash"></div>
+    <div id="shockwave"></div>
 
-<div id="letter">
-<h2>Gửi Hải Yến 🌸</h2>
+    <button id="closeCelebration" onclick="closeShow()">Đóng ✕</button>
 
-<p>
-Giữa hàng tỷ người trên thế giới này, có một ngày thật đặc biệt vì sự xuất hiện của Hải Yến—một cô gái mang theo cả bầu trời bình yên và nắng gió.
-</p>
-
-<p>
-Đúng như cái tên của em, anh luôn mong em giữ được sự tự do, bản lĩnh và sức sống mãnh liệt như cánh chim hải yến giữa đại dương bao la.
-</p>
-
-<p>
-Bước sang tuổi mới, mong mọi giông bão ngoài kia đều sẽ hóa dịu dàng trước đôi cánh của em, để mỗi chặng đường em đi qua đều ngập tràn ánh nắng, sự bình yên và những cơ hội rực rỡ.
-</p>
-
-<p>
-Chúc em luôn giữ một trái tim ấm áp, nụ cười rạng rỡ, sức khỏe dồi dào và gặt hái thật nhiều thành công trên con đường mà em đã chọn.
-</p>
-
-<p>
-Dù thời gian có trôi qua và cuộc sống có đổi thay, mong rằng mỗi khi ngoảnh lại, em vẫn luôn thấy mình được yêu thương, được trân trọng và mỉm cười thật bình yên.
-</p>
-
-<h2>Happy Birthday em! 🎂💗</h2>
-<h3>Người gửi: người đẹp zai và tinh ế nhất tg:)</h3>
-<p style="text-align:center">💗 🕊️ 🌷 🎀</p>
-</div>
-</section>
-
-<!-- BẤT NGỜ SINH NHẬT -->
-<section class="card">
-<h2>🎆 Birthday Surprise</h2>
-<p>Hải Yến đã sẵn sàng đón tuổi 15 chưa?</p>
-<button onclick="celebrate()">BÙM! 🎉</button>
-<p>Nhấn nút để mở màn pháo hoa sinh nhật nhé!</p>
-</section>
-
-<footer>Made with 💗 for Hải Yến</footer>
-
-<!-- MÀN HÌNH TUỔI 15 -->
-<div id="birthdayShow">
- <canvas id="fireworks"></canvas>
- <h1>HAPPY BIRTHDAY</h1>
- <h2>15</h2>
- <p>🎂 Chúc mừng sinh nhật Hải Yến! 🎀</p>
- <p>Tuổi 15 thật rực rỡ nhé! 💗</p>
- <button onclick="closeShow()">Đóng ✕</button>
+    <div class="celebration-content">
+        <div id="boomText">💥 BÙMMMM!!! 💥</div>
+        <div id="age15"></div>
+        <div id="birthdayTitle">CHÚC MỪNG SINH NHẬT HẢI YẾN</div>
+        <div id="birthdayMessage">Chúc em tuổi mới luôn hạnh phúc, bình an và tỏa sáng! 💗</div>
+        <div id="birthdayEnd">Cảm ơn em vì đã là em. 💗</div>
+    </div>
 </div>
 
 <script>
+document.documentElement.classList.add("js");
 
-// ĐẾM NGƯỢC
-const birthday=new Date(2027,0,7,0,0,0).getTime();
+/* =========================================================
+   CẤU HÌNH — chỉ cần sửa phần này
+   ========================================================= */
+const CONFIG = {
+    password: "070112",
+    // Giờ Việt Nam (UTC+7), không phụ thuộc múi giờ máy người mở
+    birthday: "2027-01-07T00:00:00+07:00",
+    age: 15,
+    candleCount: 15,
+    photos: [
+        { src: "images/hai-yen-1.png", date: "Kỷ niệm 1", caption: "Viết chú thích cho ảnh này nhé" },
+        { src: "images/hai-yen-2.png", date: "Kỷ niệm 2", caption: "Một khoảnh khắc thật đẹp" },
+        { src: "images/hai-yen-3.png", date: "Kỷ niệm 3", caption: "Nụ cười luôn rạng rỡ" },
+        { src: "images/hai-yen-4.png", date: "Kỷ niệm 4", caption: "Một ngày đáng nhớ" },
+        { src: "images/hai-yen-5.png", date: "Kỷ niệm 5", caption: "Mong em luôn như thế này" }
+    ],
+    letter:
+"Giữa hàng tỷ người trên thế giới này, có một ngày thật đặc biệt vì sự xuất hiện của Hải Yến—một cô gái mang theo cả bầu trời bình yên và nắng gió.\n\nĐúng như cái tên của em, anh luôn mong em giữ được sự tự do, bản lĩnh và sức sống mãnh liệt như cánh chim biển. Mong em luôn đủ mạnh mẽ để bình tĩnh sau những cơn bão, đủ dịu dàng để đón nhận những điều tốt đẹp và đủ can đảm để theo đuổi những ước mơ của mình.\n\nChúc em luôn có thật nhiều ánh nắng, bình yên và cơ hội mới. Mong trái tim em luôn ấm áp, nụ cười luôn rạng rỡ, sức khỏe dồi dào và mọi điều em cố gắng đều có kết quả xứng đáng.\n\nMong rằng em luôn cảm nhận được mình được yêu thương, trân trọng và có thật nhiều khoảnh khắc bình yên trong cuộc sống.\n\nHappy Birthday em! 💗",
+    gifts: [
+        "🎁 Một ngày tràn ngập niềm vui!",
+        "🍰 Một chiếc bánh sinh nhật thật ngon!",
+        "💗 Một lời chúc may mắn cả năm!",
+        "🌷 Một ngày bình yên và hạnh phúc!",
+        "✨ Một điều ước sớm thành hiện thực!",
+        "🎀 Một món quà bất ngờ!"
+    ]
+};
 
-function updateCountdown(){
- let now=Date.now();
- let diff=birthday-now;
+const $ = id => document.getElementById(id);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
- if(diff<=0){
-  diff=0;
-  document.getElementById("countText").innerText=
-  "🎂 Hôm nay là sinh nhật Hải Yến! Chúc mừng sinh nhật! 💗";
- }else{
-  document.getElementById("countText").innerText=
-  "Cùng chờ đến ngày đặc biệt nhé! 🌷";
- }
-
- document.getElementById("days").innerText=Math.floor(diff/86400000);
- document.getElementById("hours").innerText=Math.floor(diff%86400000/3600000);
- document.getElementById("minutes").innerText=Math.floor(diff%3600000/60000);
- document.getElementById("seconds").innerText=Math.floor(diff%60000/1000);
-}
-updateCountdown();
-setInterval(updateCountdown,1000);
-
-// MỞ THƯ
-function openLetter(){
- document.getElementById("letter").style.display="block";
-}
-
-// SLIDESHOW
-const photos=[
- "images/hai-yen-1.png",
- "images/hai-yen-2.png",
- "images/hai-yen-3.png",
- "images/hai-yen-4.png",
- "images/hai-yen-5.png"
-];
-
-const captions=[
- "Lovely memory 🌷",
- "Sweet moment 💗",
- "Beautiful day 🦋",
- "So lovely 🎀",
- "Forever memories ✨"
-];
-
-let current=0;
-let playing=true;
-let timer=setInterval(nextSlide,3000);
-
-function showSlide(){
- document.getElementById("slideImage").src=photos[current];
- document.getElementById("slideCaption").innerText=captions[current];
-}
-function nextSlide(){
- current=(current+1)%photos.length;
- showSlide();
-}
-function changeSlide(step){
- current=(current+step+photos.length)%photos.length;
- showSlide();
-}
-function toggleSlide(){
- playing=!playing;
- document.getElementById("playButton").innerText=
- playing?"Ⅱ Tạm dừng":"▶ Tiếp tục";
- if(playing){
-  timer=setInterval(nextSlide,3000);
- }else{
-  clearInterval(timer);
- }
+/* ---------- TOAST ---------- */
+let toastTimer = null;
+function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
 }
 
-// TIM BAY
-function heart(){
- let h=document.createElement("div");
- h.className="heart";
- h.innerText=["💗","💕","🌸","✨","🎀"][Math.floor(Math.random()*5)];
- h.style.left=Math.random()*100+"vw";
- h.style.fontSize=(15+Math.random()*25)+"px";
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),7000);
-}
-setInterval(heart,650);
+/* ---------- PASSWORD ---------- */
+function unlock() {
+    const value = $("password").value.trim();
 
-// PHÁO HOA
-const canvas=document.getElementById("fireworks");
-const ctx=canvas.getContext("2d");
-let particles=[];
-let fireActive=false;
-let animationId=null;
-
-function resizeFireworks(){
- canvas.width=window.innerWidth;
- canvas.height=window.innerHeight;
-}
-window.addEventListener("resize",resizeFireworks);
-resizeFireworks();
-
-function burst(x,y){
- for(let i=0;i<85;i++){
-  let angle=Math.random()*Math.PI*2;
-  let speed=2+Math.random()*5;
-  particles.push({
-   x:x,y:y,
-   vx:Math.cos(angle)*speed,
-   vy:Math.sin(angle)*speed,
-   life:100,
-   color:`hsl(${Math.random()*360},100%,65%)`
-  });
- }
+    if (value === CONFIG.password) {
+        $("lockScreen").classList.add("hidden");
+        $("intro").classList.remove("hidden");
+        $("envelope").focus();
+    } else {
+        $("error").textContent = "Mật khẩu chưa đúng, thử lại nhé! (6 số, ví dụ 010101)";
+        const box = $("lockBox");
+        box.classList.remove("shake");
+        void box.offsetWidth;
+        box.classList.add("shake");
+        $("password").select();
+    }
 }
 
-function drawFireworks(){
- if(!fireActive)return;
- ctx.clearRect(0,0,canvas.width,canvas.height);
+$("password").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
 
- for(let i=particles.length-1;i>=0;i--){
-  let p=particles[i];
-  p.x+=p.vx;
-  p.y+=p.vy;
-  p.vy+=0.025;
-  p.life--;
-  ctx.globalAlpha=Math.max(0,p.life/100);
-  ctx.fillStyle=p.color;
-  ctx.beginPath();
-  ctx.arc(p.x,p.y,3,0,Math.PI*2);
-  ctx.fill();
-  if(p.life<=0)particles.splice(i,1);
- }
- ctx.globalAlpha=1;
- animationId=requestAnimationFrame(drawFireworks);
+/* ---------- ENVELOPE ---------- */
+let opened = false;
+let mainShown = false;
+
+function openEnvelope() {
+    if (opened) return;
+    opened = true;
+    $("envelope").classList.add("open");
+
+    setTimeout(() => {
+        $("intro").classList.add("hidden");
+        $("mainContent").style.display = "block";
+        $("floatingMusic").classList.remove("hidden");
+        mainShown = true;
+
+        $("music").play().then(updateMusicButton).catch(() => updateMusicButton());
+
+        setupReveal();
+        typeLetter();
+        updateCountdown();
+    }, 850);
 }
 
-function celebrate(){
- document.getElementById("birthdayShow").classList.add("show");
- fireActive=true;
- particles=[];
- resizeFireworks();
+/* ---------- MUSIC ---------- */
+const music = $("music");
+let musicMissing = false;
 
- if(animationId)cancelAnimationFrame(animationId);
- drawFireworks();
+music.addEventListener("error", () => { musicMissing = true; }, true);
+music.querySelector("source").addEventListener("error", () => { musicMissing = true; });
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
 
- let count=0;
- let interval=setInterval(()=>{
-  if(!fireActive){
-   clearInterval(interval);
-   return;
-  }
-  burst(Math.random()*canvas.width,Math.random()*canvas.height*.55);
-  count++;
-  if(count>=15)clearInterval(interval);
- },450);
+function toggleMusic() {
+    if (musicMissing) {
+        toast("Chưa tìm thấy file birthday.mp3 cạnh file index.html");
+        return;
+    }
+    if (music.paused) {
+        music.play().catch(() => toast("Trình duyệt chưa cho phát nhạc, hãy thử lại nhé"));
+    } else {
+        music.pause();
+    }
 }
 
-function closeShow(){
- fireActive=false;
- particles=[];
- if(animationId)cancelAnimationFrame(animationId);
- ctx.clearRect(0,0,canvas.width,canvas.height);
- document.getElementById("birthdayShow").classList.remove("show");
+function updateMusicButton() {
+    const label = music.paused ? "🎵 Bật nhạc" : "🔇 Tắt nhạc";
+    const surprise = document.querySelector(".surprise-music");
+    if (surprise) surprise.textContent = label;
+    $("floatingMusic").textContent = music.paused ? "♫" : "⏸";
 }
 
+/* ---------- COUNTDOWN ---------- */
+const birthday = new Date(CONFIG.birthday).getTime();
+let autoCelebrated = false;
+
+function updateCountdown() {
+    const distance = birthday - Date.now();
+
+    if (distance <= 0) {
+        ["days","hours","minutes","seconds"].forEach(id => $(id).textContent = "00");
+        $("countdownMessage").textContent = "🎉 CHÚC MỪNG SINH NHẬT HẢI YẾN! 🎉";
+
+        // chỉ tự bắn pháo hoa khi em đã vào được trang chính, và chỉ một lần
+        if (mainShown && !autoCelebrated) {
+            autoCelebrated = true;
+            celebrate();
+        }
+        return;
+    }
+
+    const pad = n => String(n).padStart(2, "0");
+    $("days").textContent = Math.floor(distance / 86400000);
+    $("hours").textContent = pad(Math.floor(distance / 3600000) % 24);
+    $("minutes").textContent = pad(Math.floor(distance / 60000) % 60);
+    $("seconds").textContent = pad(Math.floor(distance / 1000) % 60);
+}
+
+setInterval(updateCountdown, 1000);
+
+/* ---------- GALLERY & PHOTO VIEWER ---------- */
+const photos = CONFIG.photos;
+let currentPhoto = 0;
+
+(function buildGallery() {
+    const gallery = $("gallery");
+    photos.forEach((p, i) => {
+        const fig = document.createElement("figure");
+
+        const img = document.createElement("img");
+        img.src = p.src;
+        img.alt = p.caption || ("Ảnh Hải Yến " + (i + 1));
+        img.loading = "lazy";
+        img.tabIndex = 0;
+        img.addEventListener("click", () => showPhoto(i));
+        img.addEventListener("keydown", e => { if (e.key === "Enter") showPhoto(i); });
+        img.addEventListener("error", () => {
+            // ảnh lỗi → ảnh dự phòng (SVG hồng có trái tim)
+            img.onerror = null;
+            img.src = "data:image/svg+xml;utf8," + encodeURIComponent(
+                "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='100%' height='100%' fill='#ffe0ec'/><text x='50%' y='52%' font-size='80' text-anchor='middle'>💗</text></svg>"
+            );
+        });
+
+        const cap = document.createElement("figcaption");
+        const b = document.createElement("b");
+        b.textContent = p.date;
+        cap.appendChild(b);
+        cap.appendChild(document.createTextNode(p.caption));
+
+        fig.appendChild(img);
+        fig.appendChild(cap);
+        gallery.appendChild(fig);
+    });
+})();
+
+function renderPhoto() {
+    const p = photos[currentPhoto];
+    $("viewerImage").src = $("gallery").querySelectorAll("img")[currentPhoto].src;
+    $("viewerCaption").textContent = p.date + " — " + p.caption;
+}
+
+function showPhoto(index) {
+    currentPhoto = index;
+    renderPhoto();
+    $("photoViewer").style.display = "flex";
+}
+
+function changePhoto(step) {
+    stopSlideshow();
+    currentPhoto = (currentPhoto + step + photos.length) % photos.length;
+    renderPhoto();
+}
+
+function closePhoto() {
+    stopSlideshow();
+    $("photoViewer").style.display = "none";
+}
+
+document.addEventListener("keydown", e => {
+    if ($("photoViewer").style.display !== "flex") return;
+    if (e.key === "Escape") closePhoto();
+    if (e.key === "ArrowLeft") changePhoto(-1);
+    if (e.key === "ArrowRight") changePhoto(1);
+});
+
+/* ---------- SLIDESHOW ---------- */
+let slideTimer = null;
+
+function startSlideshow() {
+    stopSlideshow();
+    currentPhoto = 0;
+    showPhoto(0);
+
+    slideTimer = setInterval(() => {
+        // nếu người xem đã đóng ảnh thì dừng hẳn
+        if ($("photoViewer").style.display !== "flex") { stopSlideshow(); return; }
+        currentPhoto = (currentPhoto + 1) % photos.length;
+        renderPhoto();
+    }, 2800);
+}
+
+function stopSlideshow() {
+    if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+}
+
+/* ---------- LETTER ---------- */
+let letterIndex = 0;
+let typingStarted = false;
+let typingTimer = null;
+
+function typeLetter() {
+    if (typingStarted) return;
+    typingStarted = true;
+
+    const target = $("letterText");
+    const letter = CONFIG.letter;
+
+    if (reduceMotion) { skipTyping(); return; }
+
+    (function type() {
+        if (letterIndex < letter.length) {
+            target.textContent += letter.charAt(letterIndex++);
+            typingTimer = setTimeout(type, 25);
+        } else {
+            $("letterTip").classList.add("hidden");
+        }
+    })();
+}
+
+function skipTyping() {
+    clearTimeout(typingTimer);
+    letterIndex = CONFIG.letter.length;
+    $("letterText").textContent = CONFIG.letter;
+    $("letterTip").classList.add("hidden");
+}
+
+/* ---------- CAKE & CANDLES ---------- */
+(function buildCandles() {
+    const wrap = $("candles");
+    for (let i = 0; i < CONFIG.candleCount; i++) {
+        const c = document.createElement("div");
+        c.className = "candle";
+        c.innerHTML = '<span class="flame"></span>';
+        wrap.appendChild(c);
+    }
+})();
+
+let candlesOut = false;
+let micStream = null;
+let micCtx = null;
+let micRaf = null;
+
+function extinguishCandles() {
+    if (candlesOut) return;
+    candlesOut = true;
+    stopMic();
+
+    document.querySelectorAll(".candle").forEach((c, i) => {
+        setTimeout(() => c.classList.add("out"), i * 70);
+    });
+
+    setTimeout(() => {
+        $("candleMessage").textContent = "✨ Điều ước của em sẽ thành hiện thực. Chúc mừng sinh nhật! 💗";
+        for (let i = 0; i < 12; i++) setTimeout(createHeart, i * 100);
+    }, CONFIG.candleCount * 70 + 200);
+
+    $("micBtn").classList.add("hidden");
+    $("tapBtn").classList.add("hidden");
+    $("relightBtn").classList.remove("hidden");
+}
+
+function blowCandles() { extinguishCandles(); }
+
+function relightCandles() {
+    candlesOut = false;
+    document.querySelectorAll(".candle").forEach(c => c.classList.remove("out"));
+    $("candleMessage").textContent = "Ước một điều thật đẹp, rồi thổi vào micro để tắt nến nhé!";
+    $("micBtn").classList.remove("hidden");
+    $("tapBtn").classList.remove("hidden");
+    $("relightBtn").classList.add("hidden");
+}
+
+async function startMicBlow() {
+    if (candlesOut) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        toast("Thiết bị không hỗ trợ micro, hãy dùng nút thổi nhé");
+        return;
+    }
+
+    try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (err) {
+        toast("Chưa cho phép micro, hãy dùng nút \"Thổi bằng nút\" nhé");
+        return;
+    }
+
+    const AC = window.AudioContext || window.webkitAudioContext;
+    micCtx = new AC();
+    const source = micCtx.createMediaStreamSource(micStream);
+    const analyser = micCtx.createAnalyser();
+    analyser.fftSize = 512;
+    source.connect(analyser);
+
+    const data = new Uint8Array(analyser.fftSize);
+    let loudFrames = 0;
+
+    $("candleMessage").textContent = "🎤 Đang nghe... thổi thật mạnh vào micro nhé!";
+    $("micBtn").disabled = true;
+
+    // dừng nghe sau 20 giây nếu chưa thổi
+    const giveUp = setTimeout(() => {
+        if (!candlesOut) {
+            stopMic();
+            $("micBtn").disabled = false;
+            $("candleMessage").textContent = "Chưa nghe thấy tiếng thổi. Thử lại hoặc bấm nút thổi nhé!";
+        }
+    }, 20000);
+
+    (function listen() {
+        analyser.getByteTimeDomainData(data);
+        let sum = 0;
+        for (let i = 0; i < data.length; i++) {
+            const v = (data[i] - 128) / 128;
+            sum += v * v;
+        }
+        const rms = Math.sqrt(sum / data.length);
+
+        loudFrames = rms > 0.22 ? loudFrames + 1 : Math.max(0, loudFrames - 1);
+
+        if (loudFrames > 12) {
+            clearTimeout(giveUp);
+            extinguishCandles();
+            return;
+        }
+        micRaf = requestAnimationFrame(listen);
+    })();
+}
+
+function stopMic() {
+    if (micRaf) { cancelAnimationFrame(micRaf); micRaf = null; }
+    if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+    if (micCtx) { micCtx.close().catch(() => {}); micCtx = null; }
+    $("micBtn").disabled = false;
+}
+
+/* ---------- VOUCHER ---------- */
+let voucherDrawn = false;
+
+function drawVoucher() {
+    const v = $("voucher");
+
+    if (voucherDrawn) {
+        v.textContent = "Em đã mở quà rồi đó! 💗";
+        return;
+    }
+
+    voucherDrawn = true;
+    v.textContent = CONFIG.gifts[Math.floor(Math.random() * CONFIG.gifts.length)];
+    v.classList.remove("pop");
+    void v.offsetWidth;
+    v.classList.add("pop");
+    for (let i = 0; i < 8; i++) setTimeout(createHeart, i * 90);
+}
+
+/* ---------- HEARTS ---------- */
+function createHeart() {
+    if (document.hidden || document.querySelectorAll(".heart").length > 25) return;
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = ["💗","💕","💖","🌸","✨"][Math.floor(Math.random() * 5)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 22) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+}
+
+// chỉ rơi tim khi đã vào trang chính và không bật giảm chuyển động
+setInterval(() => { if (mainShown && !reduceMotion) createHeart(); }, 900);
+
+/* ---------- SCROLL REVEAL ---------- */
+function setupReveal() {
+    const items = document.querySelectorAll(".reveal");
+
+    if (!("IntersectionObserver" in window)) {
+        items.forEach(el => el.classList.add("in"));
+        return;
+    }
+
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+            if (en.isIntersecting) {
+                en.target.classList.add("in");
+                io.unobserve(en.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    items.forEach(el => io.observe(el));
+}
+
+/* ---------- FIREWORKS ---------- */
+const canvas = $("fireworksCanvas");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let fireworksTimer = null;
+let animationFrame = null;
+let showTimeouts = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function burst(x, y) {
+    const colors = ["#ff5ca8","#ffe66d","#8be9fd","#ffffff","#caa5ff","#ff9f68"];
+
+    for (let i = 0; i < 85; i++) {
+        const angle = Math.PI * 2 * Math.random();
+        const speed = 2 + Math.random() * 6;
+
+        particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 80,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            size: 2 + Math.random() * 3
+        });
+    }
+}
+
+function drawFireworks() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .035;
+        p.vx *= .99;
+        p.vy *= .99;
+        p.life--;
+
+        ctx.globalAlpha = Math.max(0, p.life / 80);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    ctx.globalAlpha = 1;
+    animationFrame = requestAnimationFrame(drawFireworks);
+}
+
+/* ---------- BIRTHDAY SHOW ---------- */
+function restartAnim(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+}
+
+function bigBoom() {
+    restartAnim($("boomText"), "boom-active");
+    restartAnim($("flash"), "flash-active");
+    restartAnim($("shockwave"), "wave-active");
+
+    burst(canvas.width / 2, canvas.height / 2);
+    burst(canvas.width * .25, canvas.height * .35);
+    burst(canvas.width * .75, canvas.height * .35);
+}
+
+function openBirthdayShow() { celebrate(); }
+
+function resetShowClasses() {
+    $("boomText").classList.remove("boom-active");
+    $("age15").classList.remove("age-active");
+    $("birthdayTitle").classList.remove("title-active");
+    $("birthdayMessage").classList.remove("title-active");
+    $("birthdayEnd").classList.remove("title-active");
+    $("flash").classList.remove("flash-active");
+    $("shockwave").classList.remove("wave-active");
+}
+
+function celebrate() {
+    const overlay = $("celebration");
+    if (!overlay.classList.contains("hidden")) return;
+
+    overlay.classList.remove("hidden");
+    $("age15").textContent = CONFIG.age;
+
+    resizeCanvas();
+    particles = [];
+    resetShowClasses();
+    drawFireworks();
+
+    const later = (fn, ms) => showTimeouts.push(setTimeout(fn, ms));
+
+    later(bigBoom, 250);
+    later(() => $("age15").classList.add("age-active"), 1700);
+    later(() => {
+        $("birthdayTitle").classList.add("title-active");
+        $("birthdayMessage").classList.add("title-active");
+    }, 3100);
+    later(() => $("birthdayEnd").classList.add("title-active"), 5600);
+
+    fireworksTimer = setInterval(() => {
+        burst(Math.random() * canvas.width, Math.random() * canvas.height * .65);
+    }, 650);
+
+    later(() => {
+        bigBoom();
+        for (let i = 0; i < 7; i++) {
+            later(() => burst(Math.random() * canvas.width, Math.random() * canvas.height * .65), i * 250);
+        }
+    }, 8500);
+
+    $("closeCelebration").focus();
+}
+
+function closeShow() {
+    $("celebration").classList.add("hidden");
+
+    if (fireworksTimer) { clearInterval(fireworksTimer); fireworksTimer = null; }
+    if (animationFrame) { cancelAnimationFrame(animationFrame); animationFrame = null; }
+
+    showTimeouts.forEach(clearTimeout);
+    showTimeouts = [];
+    particles = [];
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    resetShowClasses();
+}
+
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !$("celebration").classList.contains("hidden")) closeShow();
+});
+
+/* ---------- INIT ---------- */
+$("surpriseQuestion").textContent = "Hải Yến đã sẵn sàng đón tuổi " + CONFIG.age + " chưa?";
+{
+    const d = new Date(CONFIG.birthday);
+    // hiển thị theo giờ Việt Nam
+    $("birthdayLabel").textContent = d.toLocaleDateString("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "long", year: "numeric"
+    });
+}
 </script>
+
 </body>
 </html>
